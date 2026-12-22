@@ -1,0 +1,36 @@
+[comment encoding = UTF-8 /]
+[module toTina('http://www.example.org/petriNet')]
+
+
+[template public toTina(aReseau : Reseau)]
+[comment @main/]
+[file (aReseau.nom, false, 'UTF-8')]
+net [aReseau.nom/] 
+[for (pl : Places | aReseau.cellule->getPLs())]
+	pl [pl.Nom/] ( [pl.token/] )
+[/for]
+[for (tr : Transitions | aReseau.cellule->getTRs())]
+	tr [tr.Nom/] ['['/]0,w ['['/] 
+[/for]
+[/file]
+[/template]
+
+[query public getPLs(elements : OrderedSet(Cellule)) : OrderedSet(Places) = 
+	elements->select( e | e.oclIsTypeOf(Places) )
+		->collect( e | e.oclAsType(Places) )
+		->asOrderedSet()
+/]
+
+[query public getTRs(elements : OrderedSet(Cellule)) : OrderedSet(Transitions) = 
+	elements->select( e | e.oclIsTypeOf(Transitions) )
+		->collect( e | e.oclAsType(Transitions) )
+		->asOrderedSet()
+/]
+
+[template public getEntringTR(tr : Transitions)]
+[for (arc : Arcs|tr.arcs)]
+	[if (arc.sens)]
+		[arc.places.Nom/][if (arc.Poids > 1)]*[arc.Poids/][/if]
+	[/if]
+[/for]
+[/template]

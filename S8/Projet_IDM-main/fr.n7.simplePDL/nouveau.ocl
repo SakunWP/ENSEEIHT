@@ -1,0 +1,31 @@
+import 'SimplePDL.ecore'
+
+package simplepdl
+
+context ProcessElement
+def: process(): Process =
+	Process.allInstances()
+		->select(p | p.processElements->includes(self))
+		->asSequence()->first()
+
+--4 et 3
+context Process
+inv InvalidName('Invalid name: ' + self.name):
+	self.name.matches('[A-Za-z_][A-Za-z0-9_]+')
+
+
+--2
+context WorkSequence
+inv notReflexive: self.predecessor <> self.successor
+
+
+--1
+context WorkDefinition
+inv uniqNames: self.process().processElements 
+-> select(pe | pe.oclIsKindOf(WorkDefinition))
+-> collect(pe | pe.oclAsType(WorkDefinition))
+-> forAll(w | self = w or self.name <> w.name)
+
+
+
+endpackage

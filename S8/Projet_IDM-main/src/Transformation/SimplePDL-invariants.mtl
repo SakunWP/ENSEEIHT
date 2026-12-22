@@ -1,0 +1,19 @@
+[comment encoding = UTF-8 /]
+[module toltl_inv('http://petriNet')]
+
+
+[template public toltl_inv(aReseau : Reseau)]
+[comment @main/]
+[file (aReseau.nom.concat('_invariants.ltl'), false, 'UTF-8')]
+
+[for (pl : Places | aReseau.cellule->getPlace())]
+['[]'/] (-([pl.Nom.concat('_started')/] /\ [pl.Nom.concat('_finished')/])) \/ [pl.Nom.concat('_finished')/] \/ [pl.Nom.concat('_started')/]
+[/for]
+[/file]
+[/template]
+
+[query public getPlace(elements : OrderedSet(Cellule)) : OrderedSet(Places) = 
+	elements->select( e | e.oclIsTypeOf(Places) )
+		->collect( e | e.oclAsType(Places) )
+		->asOrderedSet()
+/]

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<simplepdl:Process
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:simplepdl="http://simplepdl"
+    xsi:schemaLocation="http://simplepdl SimplePDL.ecore"
+    name="ExempleProcessus">
+  <activities
+      linksToPredecessors="//@workSequences.4 //@workSequences.2"
+      name="RedactionDoc"/>
+  <activities
+      linksToSuccessors="//@workSequences.4 //@workSequences.0 //@workSequences.2 //@workSequences.3"
+      name="Conception"/>
+  <activities
+      linksToPredecessors="//@workSequences.3"
+      linksToSuccessors="//@workSequences.1"
+      name="Developement"/>
+  <activities
+      linksToPredecessors="//@workSequences.0 //@workSequences.1"
+      name="RedactionTests"/>
+  <workSequences
+      predecessor="//@activities.1"
+      successor="//@activities.3"/>
+  <workSequences
+      linkType="finishToFinish"
+      predecessor="//@activities.2"
+      successor="//@activities.3"/>
+  <workSequences
+      linkType="finishToFinish"
+      predecessor="//@activities.1"
+      successor="//@activities.0"/>
+  <workSequences
+      linkType="finishToStart"
+      predecessor="//@activities.1"
+      successor="//@activities.2"/>
+  <workSequences
+      predecessor="//@activities.1"
+      successor="//@activities.0"/>
+</simplepdl:Process>

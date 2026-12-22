@@ -1,0 +1,18 @@
+[comment encoding = UTF-8 /]
+[module toltl_finish('http://petriNet')]
+
+
+[template public toltl_finish(aReseau : Reseau)]
+[comment @main/]
+[file (aReseau.nom.concat('_finish.ltl'), false, 'UTF-8')]
+op finished = [for (pl : Places | aReseau.cellule->getPlace())] [if ( aReseau.cellule->getPlace()->indexOf(pl)= 1)][pl.Nom.concat('_finished')/] [else] /\ [pl.Nom.concat('_finished')/][/if][/for]
+
+<> finished
+[/file]
+[/template]
+
+[query public getPlace(elements : OrderedSet(Cellule)) : OrderedSet(Places) = 
+	elements->select( e | e.oclIsTypeOf(Places) )
+		->collect( e | e.oclAsType(Places) )
+		->asOrderedSet()
+/]
